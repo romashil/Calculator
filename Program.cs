@@ -33,7 +33,7 @@ public class MainClass
             {
                 Console.WriteLine(numb / numb1);
             }
-	}
+	    }
         else
         {
             Console.WriteLine("Неизвестный оператор");
