@@ -4,39 +4,73 @@ public class MainClass
 {
     public static void Main()
     {
-        Console.Write("Введите первое число: ");
-        double numb = Convert.ToDouble(Console.ReadLine());
-        Console.Write("Введите оператор (+, -, *, /): ");
-        string word = Console.ReadLine();
-        Console.Write("Введите второе число: ");
-        double numb1 = Convert.ToDouble(Console.ReadLine());
-
-        if (word=="+")
+        double numb = 0;
+        string word = "";
+        double numb1 = 0;
+        while (true)
         {
-            Console.WriteLine(numb+numb1);
-        }
-        else if (word=="-")
-        {
-            Console.WriteLine(numb-numb1);
-        }
-        else if (word=="*")
-        {
-            Console.WriteLine(numb*numb1);
-        }
-        else if (word=="/")
-        {
-            if (numb1 == 0)
+            Console.Write("Введите первое число: ");
+            try
             {
-                Console.WriteLine("Ошибка: деление на ноль");
+                numb = Convert.ToDouble(Console.ReadLine());
+                break;
+            }
+            catch (FormatException)
+            {
+                Console.WriteLine("Вы ввели не число.");
+            }
+        }
+        while (true)
+        {
+            Console.Write("Введите оператор (+, -, *, /): ");
+            word = Console.ReadLine();
+            if (word == "+" || word == "-" || word == "*" || word == "/")
+            {
+                break;
             }
             else
             {
-                Console.WriteLine(numb / numb1);
+                Console.WriteLine("Ошибка! Неизвестный оператор.");
             }
-	    }
-        else
-        {
-            Console.WriteLine("Неизвестный оператор");
         }
+        while (true)
+        {
+            Console.Write("Введите второе число: ");
+            try
+            {
+                numb1 = Convert.ToDouble(Console.ReadLine());
+                break;
+            }
+            catch (FormatException)
+            {
+                Console.WriteLine("Вы ввели не число.");
+            }
+        }
+        switch (word)
+        {
+            case "+":
+                Console.WriteLine(numb + numb1);
+                break;
+            case "-":
+                Console.WriteLine(numb - numb1);
+                break;
+            case "*":
+                Console.WriteLine(numb * numb1);
+                break;
+            case "/":
+                try
+                {
+                    Console.WriteLine(numb / numb1);
+                }
+                catch (DivideByZeroException)
+                {
+                    Console.WriteLine("Ошибка! Вы делите на ноль.");
+                }
+                break;
+            default:
+                Console.WriteLine("Неизвестная ошибка!");
+                break;
+        }
+        Console.ReadKey();
     }
 }
